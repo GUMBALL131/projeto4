@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>minha pagina iterativa</title>
+    <style>
+body { font-family: Arial,sans-serif; text-align: center; margin: 50px}
+ button {padding: 10px 20px; margin: 10px; font-size: 16px; border-radius: 30px; background-color: rgb(155, 127, 255); box-shadow: 40px;}
+.destaque {color: blue;font-weight: bold;}
+</style>
+</head>
+<body>
+    <h1 id="tituloPrincipal">Bem-vindo á Aula de javascript!</h1>
+    <p id="mensagem">Clique nos botões para ver a mágica acontecer</p>
+<button onclick="mudarTitulo()">Mudar título</button>
+<button onclick="mudarCor()">Mudar Cor</button>
+<button onclick="mudarAlerta()">Mostrar Alerta</button>
+<button onclick="adicionarTexto()">Adicionar Texto</button>
+<button onclick="Reiniciar()">Reiniciar Tudo</button>
+<div id="areaText"></div>
+    <script>
+// Função 1: Mudar o título
+function mudarTitulo(){
+document.getElementById("tituloPrincipal").textContent="JavaScript é Incrível!";
+    }
+    //Função 2 Mudar a cor do título
+    function mudarCor(){
+let titulo = document.getElementById( "tituloPrincipal");
+titulo.style.color = "red";
+titulo.classList.add("destaque");
+    }
+    // Função 3: Mostrar Alerta personalizado
+    function mudarAlerta() {
+let nome = prompt("qual é o seu nome?");
+if (nome){
+    alert("Prazer em conhecê-lo,"+nome+"!");
+    }
+}
+// Função 4: Adicionar texto dinâmico
+ 
+function adicionarTexto(){
+let area = document.getElementById("areaText");
+area.innerHTML += "<p>Novo parágrafo adicionar em:" + new Date().toLocaleTimeString() + "</p>";
+}
+// Função 5: Reiniciar tudo
+function Reiniciar(){
+location.reload(); // Recarrega a página
+}
+window.onload = function() {
+console.log("Página carregada com sucesso!");
+document.getElementById("mensagem").textContent = "página carregada! Experimente os botões.";
+};
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
